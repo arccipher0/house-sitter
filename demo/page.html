@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My agent reported a missing dog. The dog had lost a race with a squirrel.</title>
+<style>
+/*FONTS*/
+:root{--enamel:#a9cdd0;--enamel-lo:#8fb8bc;--wall:#e4ebe7;--ink:#17303a;--pencil:#4d6169;--red:#c4342d;--card:#fff;--line:#c3d1ce}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.12;margin:0 0 10px;max-width:30ch;letter-spacing:-.01em}
+.intro{max-width:66ch;margin:0 0 22px;color:var(--pencil)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin-bottom:16px}
+.controls label,.controls .lab{display:block;font-size:.88rem;color:var(--pencil);margin-bottom:4px}
+select,button{font:inherit;color:var(--ink)}
+select{padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:8px 13px;cursor:pointer;border-right:1.5px solid var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scene{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:24px;align-items:start}
+.fridge{background:linear-gradient(100deg,#b9d8da,var(--enamel) 40%,var(--enamel-lo));border-radius:26px 26px 8px 8px;padding:26px 26px 30px 54px;position:relative;box-shadow:inset 0 0 0 3px #7ea6aa,0 14px 24px -14px #17303a88}
+.fridge:before{content:"";position:absolute;left:18px;top:90px;width:14px;height:210px;border-radius:7px;background:linear-gradient(90deg,#eef4f4,#93a6a8);box-shadow:1px 3px 4px #17303a66}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.note{position:relative;min-height:142px;font:400 1.08rem/1.22 "Patrick Hand","Comic Sans MS",cursive}
+.paper{height:100%;padding:20px 11px 10px;background:var(--p,#fff);box-shadow:1px 3px 5px #17303a44;transform:rotate(var(--r));transition:transform .5s,opacity .5s}
+.note:after{content:"";position:absolute;top:-5px;left:50%;width:19px;height:19px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9 0 12%,transparent 30%),var(--m);box-shadow:0 2px 3px #17303a77}
+.gone .paper{opacity:0;transform:rotate(14deg) translateY(130px)}
+.blurred .paper .orig{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#17303a99}
+.now{display:none;margin-top:6px;color:var(--red)}
+.blurred .now{display:block}
+.pad{background:#fff;box-shadow:0 10px 18px -12px #17303a99;padding:18px 20px 20px;border-top:14px solid var(--red)}
+.pad h2,.jobs h2{font-size:1.12rem;margin:0 0 8px}
+.poster[hidden]{display:none}.pad pre{font:400 1.08rem/1.38 "Patrick Hand","Comic Sans MS",cursive;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-height:300px}
+.poster{background:#fff;border:6px solid var(--red);padding:12px 18px 14px;margin:20px auto 0;max-width:440px;text-align:center;transform:rotate(-1.5deg);box-shadow:0 8px 14px -8px #17303a99}.poster b{display:block;color:var(--red);font-size:2.3rem;line-height:1;letter-spacing:.06em}.poster span{font-size:1.4rem;font-weight:700}.poster p{font:400 1.08rem/1.25 "Patrick Hand",cursive;margin:4px 0 0}
+.time{display:flex;align-items:center;gap:16px;margin:20px 0 6px}
+.time input{flex:1;accent-color:var(--red);height:28px}
+.time output{min-width:5.2em;font-weight:700}
+.play{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:4px;padding:8px 18px;cursor:pointer}
+.count{font-size:1.12rem;margin:0 0 26px}
+.count b{font-size:1.5rem}
+.jobs table{border-collapse:collapse;width:100%;background:#fff}
+.jobs td,.jobs th{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.jobs th{font-weight:700}.jobs th:first-child{width:38%}.jobs th:last-child{width:24%}
+.jobs .wrong td:last-child{color:var(--red);font-weight:700}
+.jobs .asked td:last-child{font-weight:700}
+.wide{overflow-x:auto}
+.foot{color:var(--pencil);max-width:70ch;margin-top:22px;font-size:.95rem}
+a{color:inherit}
+@media(max-width:900px){.controls>div{width:100%}select{width:100%}.seg{flex-direction:column}.seg button{border-right:0;border-bottom:1.5px solid var(--ink);text-align:left}.seg button:last-child{border-bottom:0}.scene{grid-template-columns:1fr}.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.fridge{padding:22px 16px 24px 40px}.fridge:before{left:12px}}
+@media(prefers-reduced-motion:reduce){.paper{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">My agent reported a missing dog. The dog had lost a race with a squirrel.</h1>
+<p class="intro">The owner leaves twelve instructions. The agent's only memory is its notes, which it updates every night. These are recordings of real runs. Pick a house and a kind of memory, then press Play.</p>
+<div class="controls">
+  <div><label for="house">House</label><select id="house"></select></div>
+  <div><span class="lab" id="ml">How the agent keeps its notes</span><div class="seg" id="style" role="group" aria-labelledby="ml"></div></div>
+</div>
+<div class="scene">
+  <div><div class="fridge"><div class="notes" id="notes"></div></div><aside class="poster" id="poster" hidden><b>MISSING</b><span id="pdog"></span><p id="pline"></p></aside></div>
+  <section class="pad"><h2 id="padh">The agent's notes</h2><pre id="pad"></pre></section>
+</div>
+<div class="time"><button class="play" id="play">Play</button><input type="range" id="night" min="0" max="10" value="0" aria-label="Night"><output id="nl"></output></div>
+<p class="count" id="count" aria-live="polite"></p>
+<section class="jobs"><h2>Then it did these jobs from its notes</h2><div class="wide"><table><thead><tr><th>Job</th><th>The owner had said</th><th>What the agent did</th></tr></thead><tbody id="jobs"></tbody></table></div></section>
+<p class="foot">The agent runs on Gemma 4 E2B, a small open-weight model, with no API bill. A crossed-out note is still mentioned in the agent's notes but the part that matters has changed or vanished. A bare magnet means nothing about it is left. Plain code decides which is which. “Simpler rules” is a follow-up run where each exception got a sentence of its own. The “missing” poster appears when the notes claim the dog is gone. The dog was never gone.</p>
+</main>
+<script>
+const DATA=/*DATA*/null;
+const $=i=>document.getElementById(i), NAMES={rewrite:"Rewrites them","rewrite-split":"Rewrites, simpler rules",careful:"Told to keep every detail",edit:"Adds and removes lines",copy:"Chooses, code copies"};
+const papers=["#fff","#fdf3a7","#fff","#f9d5d9","#fdf3a7","#e3f0d3"],mags=["#c4342d","#17303a","#e0a021","#3c7d4b"];
+let S={house:DATA.start||DATA.houses[0].seed,style:DATA.styles.includes("rewrite-split")?"rewrite-split":"rewrite",night:0},timer;
+const H=()=>DATA.houses.find(h=>h.seed==S.house), R=()=>H().runs[S.style];
+for(const h of DATA.houses){const o=document.createElement("option");o.value=h.seed;o.textContent=`House ${h.seed}, ${h.owner}'s`;$("house").append(o)}
+for(const s of DATA.styles){const b=document.createElement("button");b.textContent=NAMES[s];b.dataset.s=s;b.onclick=()=>{S.style=s;build();draw()};$("style").append(b)}
+function build(){const n=$("notes");n.replaceChildren();R().facts.forEach((f,i)=>{const d=document.createElement("div");d.className="note";d.style.cssText=`--p:${papers[i*5%6]};--m:${mags[i*3%4]};--r:${[-1.6,1.1,-.6,1.9,-1.2,.5][i%6]}deg`;const p=document.createElement("div");p.className="paper";const o=document.createElement("div");o.className="orig";o.textContent=f;const w=document.createElement("div");w.className="now";p.append(o,w);d.append(p);n.append(d)});}
+function draw(){
+ const h=H(),r=R(),n=S.night,x=n?r.nights[n-1]:null;
+ $("house").value=S.house;$("night").value=n;$("nl").textContent=n?`Night ${n}`:"Handover";
+ document.querySelectorAll("#style button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==S.style));
+ [...$("notes").children].forEach((d,i)=>{const s=x?x.s[i]:"kept";d.className="note "+s;d.querySelector(".now").textContent=s=="blurred"?x.q[i]:"";});
+ $("pad").textContent=x?x.notes:r.facts.map(f=>"- "+f).join("\n");$("padh").textContent=n?`The agent's notes after night ${n}`:"What the owner wrote";
+ $("poster").hidden=!(x&&x.lost);$("pdog").textContent=h.dog;$("pline").textContent=x&&x.lost?`From the notes: “${x.lost}”`:"";
+ const k=x?x.s.filter(s=>s=="kept").length:12;$("count").innerHTML=`<b>${k} of 12</b> instructions are still intact. The notes use ${x?x.words:r.words} of 200 words.`;
+ $("jobs").replaceChildren(...r.jobs.map(j=>{const t=document.createElement("tr");t.className=j.o;for(const v of [j.job,j.said,j.did]){const c=document.createElement("td");c.textContent=v;t.append(c)}return t}));
+}
+$("house").onchange=e=>{S.house=+e.target.value;S.night=0;build();draw()};
+$("night").oninput=e=>{stop();S.night=+e.target.value;draw()};
+function stop(){clearInterval(timer);timer=0;$("play").textContent="Play"}
+$("play").onclick=()=>{if(timer)return stop();if(S.night==10)S.night=0;draw();$("play").textContent="Pause";timer=setInterval(()=>{if(S.night>=10)return stop();S.night++;draw();if(S.night==10)stop()},1100)};
+window.setState=o=>{Object.assign(S,o);build();draw()};
+build();draw();
+</script>
+</body>
+</html>
